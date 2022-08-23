@@ -1,61 +1,122 @@
-slice_width = 16 * 40;
-slice_height = 32;
-slice_left = 0;
-slice_top = 32 * 10;
-input_path = "C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Bodies\\16x16";
-output_subdir = "C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export";
-prefix = "Human_Gift_";
+slices_width = [384,
+				384,
+				96,
+				192,
+				192,
+				192,
+				192,
+				768,
+				640];
+slices_height = [32,32,32,32,32,32,32,32,32];
+slices_left = [0,0,0,0,0,0,0,0,0];
+slices_top = [32*1, 32*2, 32*3, 32*4, 32*5,	32*6, 32*7, 32*9, 32*10];
+prefixes = ["Idle_",
+			"Walk_",
+			"Sleep_",
+			"Sit_",
+			"Stand_",
+			"Phone_",
+			"Book_",
+			"Pick Up_",
+			"Gift_"];
+
+input_paths = [	"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Bodies\\16x16",
+				"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Outfits\\16x16",
+				"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Hairstyles\\16x16",
+				"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Eyes\\16x16",
+				"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Accessories\\16x16",
+				"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Smartphones\\16x16",
+				"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Books\\16x16"];
+output_subdirs = [	"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export\\Bodies",
+					"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export\\Outfits",
+					"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export\\Hairstyles",
+					"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export\\Eyes",
+					"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export\\Accessories",
+					"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export\\Smartphones",
+					"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export\\Books"];
 
 
+//-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-files_processed = false;
-files = [];
-var _file = file_find_first(input_path+"\\*.png", 0);
-if (_file != "") {
-	array_push(files, _file);
-	show_debug_message("Found "+_file);
-}
 
-do {
-	_file = file_find_next();
+var _t = get_timer();
+var _m = array_length(slices_width);
+
+var _count = 0;
+var _count_ok = 0;
+
+for (var _j=0, _p=array_length(input_paths); _j<_p; _j++) {
+	input_path = input_paths[_j];
+	output_subdir = output_subdirs[_j];
+	
+	files_processed = false;
+	files = [];
+	var _file = file_find_first(input_path+"\\*.png", 0);
 	if (_file != "") {
 		array_push(files, _file);
 		show_debug_message("Found "+_file);
 	}
-}
-until (_file == "");
 
-file_find_close();
-
-var _n = array_length(files);
-if (!files_processed && _n > 0) {
-	show_debug_message("Processing "+string(_n)+" files and creating slices of "+string(slice_width)+"x"+string(slice_height)+" at ("+string(slice_left)+","+string(slice_top)+")...");
-	if (!directory_exists(output_subdir)) {
-		directory_create(output_subdir);
+	do {
+		_file = file_find_next();
+		if (_file != "") {
+			array_push(files, _file);
+			show_debug_message("Found "+_file);
+		}
 	}
-	
-	for (var _i=0; _i<_n; _i++) {
-		try {
-			sprite_ref = sprite_add(input_path+"\\"+files[_i], 0, false, false, 0, 0);
-		}
-		catch (e) {
-			show_debug_message(e.stacktrace);
-		}
+	until (_file == "");
+
+	file_find_close();
+
+	var _n = array_length(files);
+	if (!files_processed && _n > 0) {
+		show_debug_message("Processing input dir: "+input_path);
+		show_debug_message("Output dir: "+output_subdir);
+			
+		for (var _k = 0; _k<_m; _k++) {
+			slice_width = slices_width[_k];
+			slice_height = slices_height[_k];
+			slice_left = slices_left[_k];
+			slice_top = slices_top[_k];
+			prefix = prefixes[_k];
+			
+			show_debug_message("Processing "+string(_n)+" files and creating slices of "+string(slice_width)+"x"+string(slice_height)+" at ("+string(slice_left)+","+string(slice_top)+")  prefix="+prefix);
+			if (!directory_exists(output_subdir)) {
+				directory_create(output_subdir);
+			}
 		
-		var _w = sprite_get_width(sprite_ref);
-		var _h = sprite_get_height(sprite_ref);
-		show_debug_message("Processing: "+input_path+"\\"+files[_i]+" ("+string(_w)+"x"+string(_h)+")");
-		surface_ref = surface_create(slice_width, slice_height);
-		surface_set_target(surface_ref);
-		draw_sprite_part(sprite_ref, 0, slice_left, slice_top, slice_width, slice_height, 0, 0);
-		slice_sprite_ref = sprite_create_from_surface(surface_ref, 0, 0, slice_width, slice_height, false, false, 0, 0);
-		sprite_save(slice_sprite_ref, 0, output_subdir+"\\"+prefix+files[_i]);
-		surface_reset_target();
-		sprite_delete(sprite_ref)
-		surface_free(surface_ref);
+			surface_ref = surface_create(slice_width, slice_height);
+			surface_set_target(surface_ref);
+			
+			for (var _i=0; _i<_n; _i++) {
+				_count++;
+				try {
+					sprite_ref = sprite_add(input_path+"\\"+files[_i], 0, false, false, 0, 0);
+					var _w = sprite_get_width(sprite_ref);
+					var _h = sprite_get_height(sprite_ref);					
+					draw_sprite_part(sprite_ref, 0, slice_left, slice_top, slice_width, slice_height, 0, 0);
+					slice_sprite_ref = sprite_create_from_surface(surface_ref, 0, 0, slice_width, slice_height, false, false, 0, 0);
+					sprite_save(slice_sprite_ref, 0, output_subdir+"\\"+prefix+files[_i]);
+					show_debug_message(" [OK]"+input_path+"\\"+files[_i]+" ("+string(_w)+"x"+string(_h)+")");
+					_count_ok++;
+				}
+				catch (e) {
+					show_debug_message(" [KO]"+input_path+"\\"+files[_i]+" ("+string(_w)+"x"+string(_h)+")");
+					show_debug_message(e.stacktrace);
+				}
+			}
+			
+			surface_reset_target();
+			sprite_delete(sprite_ref)
+			surface_free(surface_ref);					
+		}
+	
+		files_processed = true;		
 	}
-	
-	
-	files_processed = true;
-	game_end();
 }
+
+
+_t = (get_timer()-_t)/1000000;
+show_debug_message("Processed "+string(_count)+" files: "+string(_count_ok)+" OK ("+string_format(100*_count_ok/_count, 3, 2)+"%)");
+show_debug_message(string_format(_t,4,4)+" seconds elapsed.");
+game_end();
