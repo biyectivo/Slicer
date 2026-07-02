@@ -1,0 +1,7 @@
+{
+  "FolderOrderSettings":[],
+  "ResourceOrderSettings":[
+    {"name":"obj_Slicer","order":1,"path":"objects/obj_Slicer/obj_Slicer.yy",},
+    {"name":"Room1","order":2,"path":"rooms/Room1/Room1.yy",},
+  ],
+}

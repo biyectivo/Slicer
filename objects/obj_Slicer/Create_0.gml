@@ -1,39 +1,79 @@
-slices_width = [384,
-				384,
-				96,
-				192,
-				192,
-				192,
-				192,
-				768,
-				640];
+// Adults
+
+slices_width = [16 * 6 * 4, // idle
+				16 * 6 * 4, // walk
+				16 * 6 * 1, // sleep
+				16 * 6 * 2, // sit
+				16 * 6 * 2, // stand
+				16 * 12 * 1, // cellphone 4-9 loop
+				16 * 12 * 1, // book 1-6 loop
+				16 * 12 * 4, // pick up
+				16 * 10 * 4 // gift
+				];
 slices_height = [32,32,32,32,32,32,32,32,32];
 slices_left = [0,0,0,0,0,0,0,0,0];
 slices_top = [32*1, 32*2, 32*3, 32*4, 32*5,	32*6, 32*7, 32*9, 32*10];
-prefixes = ["Idle_",
-			"Walk_",
-			"Sleep_",
-			"Sit_",
-			"Stand_",
-			"Phone_",
-			"Book_",
-			"Pick Up_",
-			"Gift_"];
+prefixes = ["spr_Idle_",
+			"spr_Walk_",
+			"spr_Sleep_",
+			"spr_Sit_",
+			"spr_Stand_",
+			"spr_Phone_",
+			"spr_Book_",
+			"spr_PickUp_",
+			"spr_Gift_"];
 
-input_paths = [	"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Bodies\\16x16",
-				"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Outfits\\16x16",
-				"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Hairstyles\\16x16",
-				"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Eyes\\16x16",
-				"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Accessories\\16x16",
-				"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Smartphones\\16x16",
-				"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\Modern_Interiors\\2_Characters\\Character_Generator\\Books\\16x16"];
-output_subdirs = [	"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export\\Bodies",
-					"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export\\Outfits",
-					"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export\\Hairstyles",
-					"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export\\Eyes",
-					"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export\\Accessories",
-					"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export\\Smartphones",
-					"C:\\Users\\biyec\\OneDrive\\Documentos\\GameMakerStudio2\\games\\Ice Cream Tycoon\\assets\\art\\export\\Books"];
+input_paths = [	@"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Bodies\16x16",
+				@"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Outfits\16x16",
+				@"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Hairstyles\16x16",
+				@"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Eyes\16x16",
+				@"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Accessories\16x16",
+				@"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Smartphones\16x16",
+				@"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Books\16x16"]
+				
+				
+output_subdirs = [ @"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Sliced\Bodies",
+				   @"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Sliced\Outfits",
+				   @"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Sliced\Hairstyles",
+				   @"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Sliced\Eyes",
+				   @"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Sliced\Accessories",
+				   @"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Sliced\Smartphones",
+				   @"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Sliced\Books"];
+				   
+
+// Modern exterior ones
+
+//input_paths = [	@"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Exteriors\Modern_Exteriors_16x16\Character_Generator_Addons_16x16"];
+//output_subdirs = [ @"C:\Users\biyec\GameMakerProjects\Other Others\Modern Limezu\Modern Exteriors\Modern_Exteriors_16x16\Character_Generator_Addons_16x16\Sliced"];				   
+
+
+
+// Kids
+
+//slices_width = [16 * 6 * 4, // idle
+//				16 * 6 * 4, // walk
+//				16 * 6 * 1, // sleep
+//				];
+//slices_height = [32,32,32];
+//slices_left = [0,0,0];
+//slices_top = [32*1, 32*2, 32*3];
+//prefixes = ["Idle_",
+//			"Walk_",
+//			"Sleep_"
+//			];
+
+//input_paths = [	@"C:\Users\biyec\OneDrive\Documentos\GameMakerStudio2\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Bodies_kids\\16x16",
+//				@"C:\Users\biyec\OneDrive\Documentos\GameMakerStudio2\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Outfits_kids\\16x16",
+//				@"C:\Users\biyec\OneDrive\Documentos\GameMakerStudio2\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Hairstyles_kids\\16x16",
+//				@"C:\Users\biyec\OneDrive\Documentos\GameMakerStudio2\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Eyes_kids\\16x16"
+//				];
+				
+				
+//output_subdirs = [	@"C:\Users\biyec\OneDrive\Documentos\GameMakerStudio2\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Sliced\Bodies_kids",
+//					@"C:\Users\biyec\OneDrive\Documentos\GameMakerStudio2\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Sliced\Outfits_kids",
+//					@"C:\Users\biyec\OneDrive\Documentos\GameMakerStudio2\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Sliced\Hairstyles_kids",
+//					@"C:\Users\biyec\OneDrive\Documentos\GameMakerStudio2\Other Others\Modern Limezu\Modern Interiors\2_Characters\Character_Generator\Sliced\Eyes_kids"];
+
 
 
 //-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -93,7 +133,8 @@ for (var _j=0, _p=array_length(input_paths); _j<_p; _j++) {
 				try {
 					sprite_ref = sprite_add(input_path+"\\"+files[_i], 0, false, false, 0, 0);
 					var _w = sprite_get_width(sprite_ref);
-					var _h = sprite_get_height(sprite_ref);					
+					var _h = sprite_get_height(sprite_ref);
+					draw_clear_alpha(c_black, 0);
 					draw_sprite_part(sprite_ref, 0, slice_left, slice_top, slice_width, slice_height, 0, 0);
 					slice_sprite_ref = sprite_create_from_surface(surface_ref, 0, 0, slice_width, slice_height, false, false, 0, 0);
 					sprite_save(slice_sprite_ref, 0, output_subdir+"\\"+prefix+files[_i]);
