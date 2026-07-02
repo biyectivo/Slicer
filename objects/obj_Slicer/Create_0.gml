@@ -1,18 +1,21 @@
 // Adults
 
-slices_width = [16 * 6 * 4, // idle
-				16 * 6 * 4, // walk
-				16 * 6 * 1, // sleep
-				16 * 6 * 2, // sit
-				16 * 6 * 2, // stand
-				16 * 12 * 1, // cellphone 4-9 loop
-				16 * 12 * 1, // book 1-6 loop
-				16 * 12 * 4, // pick up
-				16 * 10 * 4 // gift
+frame_width = 16;
+frame_height = 32;
+				// w * number of frames * number of directions
+slices_width = [frame_width * 6 * 4, // idle
+				frame_width * 6 * 4, // walk
+				frame_width * 6 * 1, // sleep
+				frame_width * 6 * 2, // sit
+				frame_width * 6 * 2, // stand
+				frame_width * 12 * 1, // cellphone 4-9 loop
+				frame_width * 12 * 1, // book 1-6 loop
+				frame_width * 12 * 4, // pick up
+				frame_width * 10 * 4 // gift
 				];
-slices_height = [32,32,32,32,32,32,32,32,32];
+slices_height = [frame_height,frame_height,frame_height,frame_height,frame_height,frame_height,frame_height,frame_height,frame_height];
 slices_left = [0,0,0,0,0,0,0,0,0];
-slices_top = [32*1, 32*2, 32*3, 32*4, 32*5,	32*6, 32*7, 32*9, 32*10];
+slices_top = [frame_height*1, frame_height*2, frame_height*3, frame_height*4, frame_height*5,	frame_height*6, frame_height*7, frame_height*9, frame_height*10];
 prefixes = ["spr_Idle_",
 			"spr_Walk_",
 			"spr_Sleep_",
@@ -137,7 +140,12 @@ for (var _j=0, _p=array_length(input_paths); _j<_p; _j++) {
 					draw_clear_alpha(c_black, 0);
 					draw_sprite_part(sprite_ref, 0, slice_left, slice_top, slice_width, slice_height, 0, 0);
 					slice_sprite_ref = sprite_create_from_surface(surface_ref, 0, 0, slice_width, slice_height, false, false, 0, 0);
-					sprite_save(slice_sprite_ref, 0, output_subdir+"\\"+prefix+files[_i]);
+					suffix = string($"_strip{slice_width/frame_width}");
+					
+					var _file_name = output_subdir+"\\"+prefix+files[_i];
+					_file_name = string_replace_all(_file_name, ".png", suffix+".png");
+					sprite_save(slice_sprite_ref, 0, _file_name);
+					
 					show_debug_message(" [OK]"+input_path+"\\"+files[_i]+" ("+string(_w)+"x"+string(_h)+")");
 					_count_ok++;
 				}
